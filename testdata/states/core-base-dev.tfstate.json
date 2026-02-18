@@ -1,0 +1,22 @@
+{
+  "version": 4,
+  "terraform_version": "1.11.4",
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "uds_package",
+      "instances": [
+        {
+          "attributes": {
+            "name": "core-base",
+            "version": "0.60.1",
+            "metadata": {
+              "version": "0.60.1"
+            },
+            "source": "oci://ghcr.io/defenseunicorns/packages/uds/core-base:0.60.1-upstream"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": 4,
+  "terraform_version": "1.11.4",
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "uds_package",
+      "instances": [
+        {
+          "attributes": {
+            "name": "init",
+            "version": "v0.71.1",
+            "metadata": {
+              "version": "v0.71.1"
+            },
+            "source": "oci://ghcr.io/zarf-dev/packages/init:v0.71.1"
+          }
+        }
+      ]
+    }
+  ]
+}
