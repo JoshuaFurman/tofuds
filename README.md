@@ -69,6 +69,7 @@ go run . packages --components-dir ./components --format json
 
 ```text
 COMPONENT_PATH                         PACKAGE                      VERSION
+--------------                         -------                      -------
 terraform/core-base                    core-base                    0.60.1
 terraform/core-monitoring              core-monitoring              0.60.1
 terraform/zarf-init                    init                         v0.71.1
@@ -78,6 +79,7 @@ terraform/zarf-init                    init                         v0.71.1
 
 ```text
 COMPONENT_PATH                         WORKSPACE  PACKAGE                      VERSION
+--------------                         ---------  -------                      -------
 terraform/core-base                    dev        core-base                    0.60.1
 terraform/core-monitoring              dev        core-monitoring              0.60.1
 terraform/zarf-init                    dev        init                         v0.71.1

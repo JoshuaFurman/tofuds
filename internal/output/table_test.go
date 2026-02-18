@@ -26,6 +26,22 @@ func TestRenderTableWithoutWorkspaceColumn(t *testing.T) {
 	if strings.Contains(output, "WORKSPACE") {
 		t.Fatalf("did not expect WORKSPACE column when showWorkspace=false, got: %q", output)
 	}
+
+	lines := strings.Split(strings.TrimSpace(output), "\n")
+	if len(lines) < 3 {
+		t.Fatalf("expected header, separator, and at least one row, got: %q", output)
+	}
+
+	separatorLine := lines[1]
+	if !strings.Contains(separatorLine, strings.Repeat("-", len("COMPONENT_PATH"))) ||
+		!strings.Contains(separatorLine, strings.Repeat("-", len("PACKAGE"))) ||
+		!strings.Contains(separatorLine, strings.Repeat("-", len("VERSION"))) {
+		t.Fatalf("expected separator line after header, got: %q", separatorLine)
+	}
+
+	if !strings.Contains(lines[2], "terraform/core-base") || !strings.Contains(lines[2], "core-base") || !strings.Contains(lines[2], "0.60.1") {
+		t.Fatalf("expected rendered data row after separator, got: %q", lines[2])
+	}
 }
 
 func TestRenderTableWithWorkspaceColumn(t *testing.T) {
@@ -43,7 +59,20 @@ func TestRenderTableWithWorkspaceColumn(t *testing.T) {
 		t.Fatalf("expected WORKSPACE column in output, got: %q", output)
 	}
 
-	if !strings.Contains(output, "terraform/core-base") || !strings.Contains(output, "dev") || !strings.Contains(output, "core-base") {
-		t.Fatalf("expected rendered data row, got: %q", output)
+	lines := strings.Split(strings.TrimSpace(output), "\n")
+	if len(lines) < 3 {
+		t.Fatalf("expected header, separator, and at least one row, got: %q", output)
+	}
+
+	separatorLine := lines[1]
+	if !strings.Contains(separatorLine, strings.Repeat("-", len("COMPONENT_PATH"))) ||
+		!strings.Contains(separatorLine, strings.Repeat("-", len("WORKSPACE"))) ||
+		!strings.Contains(separatorLine, strings.Repeat("-", len("PACKAGE"))) ||
+		!strings.Contains(separatorLine, strings.Repeat("-", len("VERSION"))) {
+		t.Fatalf("expected separator line after header, got: %q", separatorLine)
+	}
+
+	if !strings.Contains(lines[2], "terraform/core-base") || !strings.Contains(lines[2], "dev") || !strings.Contains(lines[2], "core-base") {
+		t.Fatalf("expected rendered data row after separator, got: %q", lines[2])
 	}
 }
